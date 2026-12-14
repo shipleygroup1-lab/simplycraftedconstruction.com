@@ -93,5 +93,6 @@
   const toggle = document.querySelector(".menu-toggle"), nav = document.getElementById("site-nav");
   toggle.addEventListener("click", () => { const open = nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", open); });
 </script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a&&typeof gtag==='function')gtag('event','phone_click',{link_url:a.href});});</script>
 </body>
 </html>
