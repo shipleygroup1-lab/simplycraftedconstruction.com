@@ -43,6 +43,24 @@
   .also-list { list-style: none; padding: 0; margin: 0 auto; max-width: 900px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .also-list li { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; text-align: center; font-weight: 600; color: var(--navy); font-size: 15px; }
   @media (max-width: 1000px) { .who-grid, .steps, .also-list { grid-template-columns: 1fr; } }
+  .jobs { padding: 34px 0 40px; background: var(--white); }
+  .jobs h2 { font-size: 26px; margin: 0 0 16px; }
+  .jobs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
+  .jobs-row img { width: 100%; height: auto; aspect-ratio: 750/645; object-fit: cover; border-radius: var(--radius); display: block; }
+  .jobs-row span { display: block; margin-top: 8px; font-weight: 600; color: var(--navy); }
+  .callbar { display: none; }
+  @media (max-width: 720px) {
+    .hero-inner { padding: 40px 16px 44px; }
+    .hero p { margin-bottom: 22px; }
+    .jobs { padding: 26px 0 30px; }
+    .jobs-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 0 16px 4px; }
+    .jobs-row li { flex: 0 0 72%; scroll-snap-align: center; }
+    .callbar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--white); border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 18px rgba(12,35,72,.14); }
+    .callbar a { flex: 1; text-align: center; padding: 14px 6px; border-radius: 6px; font-weight: 700; text-decoration: none; font-size: 17px; }
+    .callbar .c { border: 2px solid var(--navy); color: var(--navy); }
+    .callbar .b { background: var(--blue); color: #fff; border: 2px solid var(--blue); }
+    body { padding-bottom: 76px; }
+  }
 </style>
 <script>
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -84,6 +102,17 @@
         <a href="book.html" class="btn">Book a Free In-Home Visit <span aria-hidden="true">→</span></a>
         <a href="tel:8432742359" class="btn btn-ghost contact-phone">(843) 274-2359</a>
       </div>
+    </div>
+  </section>
+
+  <section class="jobs" aria-label="Our work">
+    <div class="wrap">
+      <h2>Grab bars we installed</h2>
+      <ul class="jobs-row">
+        <li><img src="images/job-shower-grab-bars.jpg" alt="Grab bars installed in a tile walk-in shower" width="750" height="645"><span>Tile walk-in shower</span></li>
+        <li><img src="images/job-tub-grab-bars.jpg" alt="Grab bars installed at a tub entry and back wall" width="750" height="645"><span>Tub entry and back wall</span></li>
+        <li><img src="images/job-toilet-grab-bars.jpg" alt="Three grab bars installed around a toilet" width="750" height="645"><span>Three bars around a toilet</span></li>
+      </ul>
     </div>
   </section>
 
@@ -270,6 +299,8 @@
   </section>
 
 </main>
+
+<div class="callbar"><a class="c" href="tel:8432742359">Call now</a><a class="b" href="book.html">Book a free visit</a></div>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
